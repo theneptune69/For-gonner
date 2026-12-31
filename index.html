@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#9BE600" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="I Did It" />
+  <title>I Did It</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow glow-top"></div>
+    <div class="glow glow-bottom"></div>
+  </div>
+
+  <main class="app-shell">
+    <!-- Cream card matching the uploaded reference -->
+    <section class="card" aria-label="Daily tracker">
+      <!-- Decorative top blobs matching the image -->
+      <span class="blob blob-lime" aria-hidden="true"></span>
+      <span class="blob blob-navy" aria-hidden="true"></span>
+      <span class="blob blob-blue" aria-hidden="true"></span>
+
+      <!-- Top-middle counter -->
+      <header class="counter-area">
+        <div class="counter-badge" id="counter-badge" role="status" aria-live="polite">
+          <span id="counter-text">not done yet</span>
+        </div>
+        <p class="subtitle" id="status-sub">Daily streak tracker</p>
+      </header>
+
+      <!-- Floating "well done Sir" toast area directly above the button -->
+      <div class="center-stage">
+        <div class="toast-slot" id="toast-slot" aria-live="assertive"></div>
+
+        <button type="button" class="did-it-btn" id="did-it-btn" aria-label="I did it">
+          <span class="btn-shine" aria-hidden="true"></span>
+          <span class="btn-label">I did it</span>
+        </button>
+
+        <div class="mini-actions">
+          <button type="button" class="install-btn" id="install-btn" hidden>Install App</button>
+          <button type="button" class="reset-btn" id="reset-btn" title="Reset counter">Reset</button>
+        </div>
+      </div>
+
+      <!-- Cute lime mascot peeking from the bottom matching the reference -->
+      <div class="mascot-wrap" id="mascot" aria-hidden="true">
+        <div class="mascot-tuft"></div>
+        <div class="mascot-dome">
+          <div class="brow brow-left"></div>
+          <div class="brow brow-right"></div>
+          <div class="eye eye-left"><div class="pupil"><div class="spark"></div></div></div>
+          <div class="eye eye-right"><div class="pupil"><div class="spark"></div></div></div>
+          <div class="nostrils"><span></span><span></span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+  <script src="./app.js"></script>
+</body>
+</html>
